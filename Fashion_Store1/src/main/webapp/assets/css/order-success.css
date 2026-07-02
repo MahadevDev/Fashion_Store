@@ -1,0 +1,77 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+.success-page{
+    min-height:80vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px;
+}
+
+.success-card{
+    width:600px;
+    background:white;
+    padding:50px;
+    border-radius:24px;
+    text-align:center;
+    box-shadow:0 8px 30px rgba(0,0,0,0.10);
+}
+
+.success-icon{
+    width:90px;
+    height:90px;
+    margin:0 auto 25px;
+    border-radius:50%;
+    background:#16a34a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:55px;
+    font-weight:bold;
+}
+
+.success-card h1{
+    font-size:38px;
+    color:#111;
+    margin-bottom:18px;
+}
+
+.success-card p{
+    font-size:18px;
+    color:#555;
+    line-height:1.6;
+    margin-bottom:35px;
+}
+
+.success-actions{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+}
+
+.success-actions a{
+    padding:14px 28px;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.orders-btn{
+    background:#e60023;
+    color:white;
+}
+
+.shopping-btn{
+    background:#111827;
+    color:white;
+}

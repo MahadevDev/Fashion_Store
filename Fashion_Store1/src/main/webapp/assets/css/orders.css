@@ -1,0 +1,169 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+.orders-page{
+    padding:60px;
+}
+
+.orders-header{
+    text-align:center;
+    margin-bottom:45px;
+}
+
+.orders-header h1{
+    font-size:46px;
+    color:#111;
+}
+
+.orders-header p{
+    margin-top:10px;
+    color:#666;
+    font-size:18px;
+}
+
+.order-card{
+    max-width:1000px;
+    margin:0 auto 35px auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+.order-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid #eee;
+    padding-bottom:18px;
+    margin-bottom:22px;
+}
+
+.order-top h2{
+    color:#e60023;
+    font-size:30px;
+}
+
+.order-date{
+    margin-top:6px;
+    color:#777;
+}
+
+.status-badge{
+    padding:10px 18px;
+    background:#dcfce7;
+    color:#166534;
+    border-radius:30px;
+    font-weight:700;
+    font-size:14px;
+}
+
+.order-info{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.order-info p{
+    background:#f9fafb;
+    padding:14px;
+    border-radius:12px;
+    color:#333;
+}
+
+.order-products{
+    background:#f9fafb;
+    padding:22px;
+    border-radius:16px;
+}
+
+.order-products h3{
+    font-size:24px;
+    margin-bottom:18px;
+    color:#111827;
+}
+
+.order-product-row{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    background:white;
+    padding:18px;
+    border-radius:14px;
+    border:1px solid #eee;
+    margin-bottom:15px;
+}
+
+.order-product-row img{
+    width:110px;
+    height:110px;
+    object-fit:contain;
+    background:#f3f4f6;
+    border-radius:12px;
+    padding:10px;
+}
+
+.order-product-row h4{
+    font-size:22px;
+    color:#111;
+    margin-bottom:8px;
+}
+
+.order-product-row p{
+    color:#555;
+    margin-bottom:5px;
+}
+
+.cancel-order-btn{
+    display:inline-block;
+    margin-top:22px;
+    padding:12px 24px;
+    background:#dc2626;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.cancel-order-btn:hover{
+    background:#b91c1c;
+}
+
+.empty-orders{
+    max-width:600px;
+    margin:80px auto;
+    background:white;
+    padding:45px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+}
+
+.empty-orders h2{
+    font-size:34px;
+    margin-bottom:25px;
+}
+
+.empty-orders a{
+    display:inline-block;
+    padding:14px 28px;
+    background:#e60023;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.no-items{
+    color:#777;
+    font-size:16px;
+}

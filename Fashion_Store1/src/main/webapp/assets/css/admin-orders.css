@@ -1,0 +1,109 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+}
+
+
+
+/* PAGE */
+
+.admin-orders-page{
+    padding:60px;
+}
+
+.admin-orders-page h1{
+    font-size:46px;
+    margin-bottom:40px;
+    color:#111;
+}
+
+
+
+/* TABLE CONTAINER */
+
+.admin-orders-table{
+    background:white;
+    padding:30px;
+    border-radius:18px;
+    box-shadow:0 5px 18px rgba(0,0,0,0.10);
+    overflow-x:auto;
+}
+
+
+
+/* TABLE */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+table th{
+    background:#111827;
+    color:white;
+    padding:18px;
+    text-align:left;
+    font-size:16px;
+}
+
+table td{
+    padding:18px;
+    border-bottom:1px solid #eee;
+    font-size:15px;
+}
+
+
+
+/* BUTTON */
+
+.update-btn{
+    display:inline-block;
+    padding:9px 18px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:600;
+}
+
+.update-btn:hover{
+    background:#1d4ed8;
+}
+
+/* STATUS FORM */
+
+.status-form{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.status-form select{
+    padding:8px;
+    border:1px solid #ddd;
+    border-radius:6px;
+    outline:none;
+    font-size:13px;
+}
+
+.status-form button{
+    padding:9px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:13px;
+    font-weight:600;
+}
+
+.status-form button:hover{
+    background:#1d4ed8;
+}
