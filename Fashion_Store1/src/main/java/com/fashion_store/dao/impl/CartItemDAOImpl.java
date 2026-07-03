@@ -135,14 +135,15 @@ public class CartItemDAOImpl implements CartItemDAO {
                                           int quantity) {
 
         String sql =
-                "UPDATE cart_items SET quantity = quantity + 1 " +
+                "UPDATE cart_items SET quantity = quantity + ? " +
                 "WHERE cart_id=? AND variant_id=?";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
-            ps.setInt(1, cartId);
-            ps.setInt(2, variantId);
+            ps.setInt(1, quantity);
+            ps.setInt(2, cartId);
+            ps.setInt(3, variantId);
 
             return ps.executeUpdate() > 0;
 
@@ -238,6 +239,51 @@ public class CartItemDAOImpl implements CartItemDAO {
         }
 
         return 0;
+    }
+
+    @Override
+    public int getQuantityByVariantId(int variantId) {
+
+        String sql =
+                "SELECT quantity FROM cart_items WHERE variant_id=?";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, variantId);
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                return rs.getInt("quantity");
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return 0;
+    }
+
+    @Override
+    public boolean updateQuantityByVariantId(int variantId, int quantity) {
+
+        String sql =
+                "UPDATE cart_items SET quantity=? WHERE variant_id=?";
+
+        try (Connection conn = DBConnection.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+
+            ps.setInt(1, quantity);
+            ps.setInt(2, variantId);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return false;
     }
 
     private CartItem map(ResultSet rs) throws SQLException {
