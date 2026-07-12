@@ -19,12 +19,24 @@ public class HomeServlet extends HttpServlet {
     private ProductDAO productDAO = new ProductDAOImpl();
 
     @Override
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp)
+    protected void doGet(HttpServletRequest req,
+                         HttpServletResponse resp)
             throws ServletException, IOException {
 
-        List<Product> products = productDAO.getAllProducts();
+        String category = req.getParameter("category");
 
-        System.out.println("HomeServlet Products = " + products.size());
+        List<Product> products;
+
+        if (category != null && !category.isEmpty()) {
+
+            int categoryId = Integer.parseInt(category);
+
+            products = productDAO.getProductsByCategory(categoryId);
+
+        } else {
+
+            products = productDAO.getAllProducts();
+        }
 
         req.setAttribute("products", products);
 

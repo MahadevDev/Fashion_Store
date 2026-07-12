@@ -16,18 +16,42 @@
 
 <jsp:include page="partials/navbar.jsp" />
 
+<!-- SUCCESS POPUP -->
+<%
+    String successMessage = null;
+
+    if(session != null){
+        successMessage =
+                (String) session.getAttribute("successMessage");
+    }
+
+    if(successMessage != null){
+%>
+
+<div id="success-popup" class="success-popup">
+    <%= successMessage %>
+</div>
+
+<%
+        session.removeAttribute("successMessage");
+    }
+%>
+
 <section class="auth-page">
 
     <div class="auth-card">
 
         <h1>Login</h1>
 
-<p>
-    Welcome back! Login to continue shopping with FashionStore.
-</p>
+        <p>
+            Welcome back! Login to continue shopping with FashionStore.
+        </p>
+
+        <!-- ERROR MESSAGE -->
         <%
             String error = (String) request.getAttribute("error");
-            if (error != null) {
+
+            if(error != null){
         %>
 
         <div class="error-message">
@@ -38,56 +62,73 @@
             }
         %>
 
-       <form action="${pageContext.request.contextPath}/login"
-      method="post">
+        <!-- LOGIN FORM -->
+        <form action="${pageContext.request.contextPath}/login"
+              method="post">
 
-    <input type="email"
-           name="email"
-           placeholder="Email Address"
-           required>
+            <input type="email"
+                   name="email"
+                   placeholder="Email Address"
+                   required>
 
-    <input type="password"
-           name="password"
-           placeholder="Password"
-           required>
+            <input type="password"
+                   name="password"
+                   placeholder="Password"
+                   required>
 
-    <button type="submit">
-        Login
-    </button>
+            <button type="submit">
+                Login
+            </button>
 
-</form>
+        </form>
 
-<div class="divider">
-    <span>OR</span>
-</div>
+        <!-- DIVIDER -->
+        <div class="divider">
+            <span>OR</span>
+        </div>
 
-<div class="social-login">
+        <!-- GOOGLE LOGIN -->
+        <div class="social-login">
 
-    <a class="google-login"
-       href="${pageContext.request.contextPath}/google-login">
+            <a class="google-login"
+               href="${pageContext.request.contextPath}/google-login">
 
-        <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png"
-             alt="Google">
+                <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png"
+                     alt="Google">
 
-        <span>Continue with Google</span>
+                <span>Continue with Google</span>
 
-    </a>
+            </a>
 
-</div>
+        </div>
 
-<p class="auth-link">
+        <!-- REGISTER LINK -->
+        <p class="auth-link">
+            Don’t have an account?
 
-    Don’t have an account?
+            <a href="${pageContext.request.contextPath}/register">
+                Register
+            </a>
+        </p>
 
-    <a href="${pageContext.request.contextPath}/register">
-        Register
-    </a>
+    </div>
 
-</p>
-
-           
-           
 </section>
+
+<!-- AUTO HIDE POPUP -->
+<script>
+setTimeout(function () {
+    let popup = document.getElementById("success-popup");
+
+    if (popup) {
+        popup.style.opacity = "0";
+
+        setTimeout(function () {
+            popup.style.display = "none";
+        }, 500);
+    }
+}, 3000);
+</script>
 
 </body>
 </html>

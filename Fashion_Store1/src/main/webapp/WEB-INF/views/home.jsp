@@ -21,6 +21,22 @@
 
 <jsp:include page="partials/navbar.jsp" />
 
+<!-- SUCCESS POPUP -->
+<%
+    String successMessage = (String) session.getAttribute("successMessage");
+
+    if(successMessage != null){
+%>
+
+<div id="success-popup" class="success-popup">
+    <%= successMessage %>
+</div>
+
+<%
+        session.removeAttribute("successMessage");
+    }
+%>
+
 <!-- HERO SECTION -->
 <section class="hero">
     <div class="hero-content">
@@ -37,39 +53,85 @@
 <section class="categories">
 
     <div class="category-header">
+
         <h2>Shop By Category</h2>
 
         <p>
             Explore trending fashion collections for men, women, shoes and accessories.
             Discover premium styles, latest arrivals and best quality products at affordable prices.
         </p>
+
     </div>
+
 
     <div class="category-container">
 
+
+        <!-- MEN -->
         <div class="category-card">
+
             <h3>Men</h3>
-            <p>Explore stylish shirts, jeans, t-shirts and fashion collections for men.</p>
-            <a href="${pageContext.request.contextPath}/products">Explore</a>
+
+            <p>
+                Explore stylish shirts, jeans, t-shirts and fashion collections for men.
+            </p>
+
+            <a href="${pageContext.request.contextPath}/products?category=1">
+    Explore
+</a>
         </div>
 
+
+
+        <!-- WOMEN -->
         <div class="category-card">
+
             <h3>Women</h3>
-            <p>Discover elegant dresses, tops, handbags and trending collections.</p>
-            <a href="${pageContext.request.contextPath}/products">Explore</a>
+
+            <p>
+                Discover elegant dresses, tops, handbags and trending collections.
+            </p>
+
+            <a href="${pageContext.request.contextPath}/products?category=2">
+                Explore
+            </a>
+
         </div>
 
+
+
+        <!-- SHOES -->
         <div class="category-card">
+
             <h3>Shoes</h3>
-            <p>Find comfortable running shoes, sneakers and premium footwear.</p>
-            <a href="${pageContext.request.contextPath}/products">Explore</a>
+
+            <p>
+                Find comfortable running shoes, sneakers and premium footwear.
+            </p>
+
+            <a href="${pageContext.request.contextPath}/products?category=3">
+                Explore
+            </a>
+
         </div>
 
+
+
+        <!-- ACCESSORIES -->
         <div class="category-card">
+
             <h3>Accessories</h3>
-            <p>Premium watches, belts, wallets and stylish everyday accessories.</p>
-            <a href="${pageContext.request.contextPath}/products">Explore</a>
+
+            <p>
+                Premium watches, belts, wallets and stylish everyday accessories.
+            </p>
+
+            <a href="${pageContext.request.contextPath}/products?category=4">
+                Explore
+            </a>
+
         </div>
+
 
     </div>
 
@@ -140,6 +202,16 @@
 </section>
 
 <jsp:include page="partials/footer.jsp" />
+
+<!-- AUTO HIDE POPUP -->
+<script>
+setTimeout(function () {
+    let popup = document.getElementById("success-popup");
+    if (popup) {
+        popup.style.display = "none";
+    }
+}, 3000);
+</script>
 
 </body>
 </html>

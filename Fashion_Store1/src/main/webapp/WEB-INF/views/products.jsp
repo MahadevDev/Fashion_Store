@@ -28,54 +28,64 @@
 
     <div class="product-grid">
 
-            <%
-                List<Product> products =
-                        (List<Product>) request.getAttribute("products");
+<%
+    List<Product> products = (List<Product>) request.getAttribute("products");
 
-                if (products != null && !products.isEmpty()) {
+    if (products != null && !products.isEmpty()) {
 
-                    for (Product product : products) {
-            %>
+        for (Product product : products) {
 
-                <a class="product-card"
-                   href="${pageContext.request.contextPath}/product-details?id=<%= product.getId() %>">
+            // Skip products with no image
+            if (product.getImageUrl() == null ||
+                product.getImageUrl().trim().isEmpty()) {
+                continue;
+            }
 
-                    <img src="<%= request.getContextPath() %>/assets/images/<%= product.getImageUrl() %>"
-                         alt="<%= product.getName() %>">
+            // Skip products with zero price
+            if (product.getPrice() <= 0) {
+                continue;
+            }
+%>
 
-                    <div class="product-info">
+        <a class="product-card"
+           href="${pageContext.request.contextPath}/product-details?id=<%= product.getId() %>">
 
-                        <h3><%= product.getName() %></h3>
+            <img src="<%= request.getContextPath() %>/assets/images/<%= product.getImageUrl() %>"
+                 alt="<%= product.getName() %>">
 
-                        <p class="brand">
-                            <%= product.getBrand() %>
-                        </p>
+            <div class="product-info">
 
-                        <p class="description">
-                            <%= product.getDescription() %>
-                        </p>
+                <h3><%= product.getName() %></h3>
 
-                        <h4>₹<%= product.getPrice() %></h4>
-
-                    </div>
-
-                </a>
-
-            <%
-                    }
-
-                } else {
-            %>
-
-                <p class="no-products">
-                    No products found.
+                <p class="brand">
+                    <%= product.getBrand() %>
                 </p>
 
-            <%
-                }
-            %>
+                <p class="description">
+                    <%= product.getDescription() %>
+                </p>
+
+                <h4>₹<%= product.getPrice() %></h4>
 
             </div>
+
+        </a>
+
+<%
+        }
+
+    } else {
+%>
+
+        <p class="no-products">
+            No products found.
+        </p>
+
+<%
+    }
+%>
+
+    </div>
 
 </section>
 

@@ -240,81 +240,170 @@ public class ProductDAOImpl implements ProductDAO {
                 "SELECT p.product_id, p.name, p.description, p.category_id, " +
                 "c.category_name, p.brand, p.image_url, " +
                 "MIN(v.variant_id) AS variant_id, " +
-                "MIN(v.price) AS price, SUM(v.stock) AS stock " +
+                "MIN(v.price) AS price, " +
+                "SUM(v.stock) AS stock " +
                 "FROM products p " +
                 "LEFT JOIN categories c ON p.category_id = c.category_id " +
                 "LEFT JOIN product_variants v ON p.product_id = v.product_id " +
                 "WHERE p.is_active = 1 ";
 
-        if (search != null && !search.trim().isEmpty()) {
+
+        if(search != null && !search.trim().isEmpty()) {
+
             sql += "AND (p.name LIKE ? OR p.brand LIKE ? OR p.description LIKE ?) ";
+
         }
 
-        if (categoryId > 0) {
+
+        if(categoryId > 0) {
+
             sql += "AND p.category_id = ? ";
+
         }
+
 
         sql +=
-                "GROUP BY p.product_id, p.name, p.description, p.category_id, " +
-                "c.category_name, p.brand, p.image_url " +
-                "HAVING price BETWEEN ? AND ? ";
+                "GROUP BY p.product_id, p.name, p.description, " +
+                "p.category_id, c.category_name, p.brand, p.image_url " +
+                "HAVING COALESCE(MIN(v.price),0) BETWEEN ? AND ? ";
 
-        if ("price_low_high".equals(sort)) {
+
+        if("price_low_high".equals(sort)) {
+
             sql += "ORDER BY price ASC ";
-        } else if ("price_high_low".equals(sort)) {
+
+        }
+        else if("price_high_low".equals(sort)) {
+
             sql += "ORDER BY price DESC ";
-        } else if ("name_asc".equals(sort)) {
+
+        }
+        else if("name_asc".equals(sort)) {
+
             sql += "ORDER BY p.name ASC ";
-        } else {
+
+        }
+        else {
+
             sql += "ORDER BY p.product_id DESC ";
+
         }
 
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
+
+
+        try(Connection con = DBConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql)) {
+
 
             int index = 1;
 
-            if (search != null && !search.trim().isEmpty()) {
+
+            if(search != null && !search.trim().isEmpty()) {
+
                 ps.setString(index++, "%" + search + "%");
                 ps.setString(index++, "%" + search + "%");
                 ps.setString(index++, "%" + search + "%");
+
             }
 
-            if (categoryId > 0) {
+
+            if(categoryId > 0) {
+
                 ps.setInt(index++, categoryId);
+
             }
+
 
             ps.setDouble(index++, minPrice);
             ps.setDouble(index++, maxPrice);
 
+
+
             ResultSet rs = ps.executeQuery();
 
-            while (rs.next()) {
+
+            while(rs.next()) {
+
                 list.add(mapProduct(rs));
+
             }
 
-        } catch (Exception e) {
-            e.printStackTrace();
+
         }
+        catch(Exception e) {
+
+            e.printStackTrace();
+
+        }
+
 
         return list;
     }
 
+
+
+    // ===============================
+    // ResultSet -> Product Object
+    // ===============================
+
     private Product mapProduct(ResultSet rs) throws SQLException {
 
-        Product p = new Product();
 
-        p.setId(rs.getInt("product_id"));
-        p.setVariantId(rs.getInt("variant_id"));
-        p.setName(rs.getString("name"));
-        p.setDescription(rs.getString("description"));
-        p.setCategoryId(rs.getInt("category_id"));
-        p.setCategoryName(rs.getString("category_name"));
-        p.setBrand(rs.getString("brand"));
-        p.setImageUrl(rs.getString("image_url"));
-        p.setPrice(rs.getDouble("price"));
-        p.setStock(rs.getInt("stock"));
+        Product product = new Product();
 
-        return p;
+
+        product.setId(
+                rs.getInt("product_id")
+        );
+
+
+        product.setVariantId(
+                rs.getInt("variant_id")
+        );
+
+
+        product.setName(
+                rs.getString("name")
+        );
+
+
+        product.setDescription(
+                rs.getString("description")
+        );
+
+
+        product.setCategoryId(
+                rs.getInt("category_id")
+        );
+
+
+        product.setCategoryName(
+                rs.getString("category_name")
+        );
+
+
+        product.setBrand(
+                rs.getString("brand")
+        );
+
+
+        product.setImageUrl(
+                rs.getString("image_url")
+        );
+
+
+        product.setPrice(
+                rs.getDouble("price")
+        );
+
+
+        product.setStock(
+                rs.getInt("stock")
+        );
+
+
+        return product;
+
     }
+
 }

@@ -6,9 +6,7 @@ import com.fashion_store.model.User;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.*;
 
 import java.io.IOException;
 
@@ -23,7 +21,7 @@ public class RegisterServlet extends HttpServlet {
             throws ServletException, IOException {
 
         request.getRequestDispatcher("/WEB-INF/views/register.jsp")
-                .forward(request, response);
+               .forward(request, response);
     }
 
     @Override
@@ -36,23 +34,55 @@ public class RegisterServlet extends HttpServlet {
         String password = request.getParameter("password");
         String phone = request.getParameter("phone");
 
+        // Check email already exists
         if (userDAO.isEmailExists(email)) {
-            request.setAttribute("error", "Email already exists");
-            request.getRequestDispatcher("/WEB-INF/views/register.jsp")
-                    .forward(request, response);
+
+            request.setAttribute(
+                    "error",
+                    "Email already exists"
+            );
+
+            request.getRequestDispatcher(
+                    "/WEB-INF/views/register.jsp"
+            ).forward(request, response);
+
             return;
         }
 
-        User user = new User(name, email, password, phone);
+        // Create user
+        User user = new User(
+                name,
+                email,
+                password,
+                phone
+        );
 
         boolean status = userDAO.insertUser(user);
 
         if (status) {
-            response.sendRedirect(request.getContextPath() + "/login");
+
+            HttpSession session = request.getSession();
+
+            // Success popup after register
+            session.setAttribute(
+                    "successMessage",
+                    "Registration Successful!"
+            );
+
+            response.sendRedirect(
+                    request.getContextPath() + "/login"
+            );
+
         } else {
-            request.setAttribute("error", "Registration failed");
-            request.getRequestDispatcher("/WEB-INF/views/register.jsp")
-                    .forward(request, response);
+
+            request.setAttribute(
+                    "error",
+                    "Registration Failed"
+            );
+
+            request.getRequestDispatcher(
+                    "/WEB-INF/views/register.jsp"
+            ).forward(request, response);
         }
     }
 }

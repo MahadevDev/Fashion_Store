@@ -1,4 +1,4 @@
-```jsp id="l8ut92"
+
 <%@ page contentType="text/html;charset=UTF-8" %>
 
 <!DOCTYPE html>
@@ -72,4 +72,3 @@
 
 </body>
 </html>
-```

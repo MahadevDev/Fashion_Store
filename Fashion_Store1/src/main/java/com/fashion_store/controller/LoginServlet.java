@@ -6,10 +6,7 @@ import com.fashion_store.model.User;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.HttpServlet;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
+import jakarta.servlet.http.*;
 
 import java.io.IOException;
 
@@ -24,7 +21,7 @@ public class LoginServlet extends HttpServlet {
             throws ServletException, IOException {
 
         request.getRequestDispatcher("/WEB-INF/views/login.jsp")
-                .forward(request, response);
+               .forward(request, response);
     }
 
     @Override
@@ -38,26 +35,37 @@ public class LoginServlet extends HttpServlet {
         User user = userDAO.login(email, password);
 
         if (user != null) {
-            HttpSession session = request.getSession();
-            session.setAttribute("user", user);
-            if ("ADMIN".equals(user.getRole())) {
 
+            HttpSession session = request.getSession();
+
+            // Store user in session
+            session.setAttribute("user", user);
+
+            // Success popup message
+            session.setAttribute("successMessage",
+                    "Login Successful!");
+
+            // Redirect based on role
+            if ("ADMIN".equalsIgnoreCase(user.getRole())) {
                 response.sendRedirect(
                         request.getContextPath() + "/admin"
                 );
-
             } else {
-
                 response.sendRedirect(
                         request.getContextPath() + "/home"
                 );
             }
-            
-        } else {
-            request.setAttribute("error", "Invalid email or password");
 
-            request.getRequestDispatcher("/WEB-INF/views/login.jsp")
-                    .forward(request, response);
+        } else {
+
+            request.setAttribute(
+                    "error",
+                    "Invalid email or password"
+            );
+
+            request.getRequestDispatcher(
+                    "/WEB-INF/views/login.jsp"
+            ).forward(request, response);
         }
     }
 }

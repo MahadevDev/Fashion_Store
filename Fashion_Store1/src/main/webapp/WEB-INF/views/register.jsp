@@ -22,11 +22,15 @@
 
         <h1>Create Account</h1>
 
-        <p>Register to start shopping with FashionStore.</p>
+        <p>
+            Register to start shopping with FashionStore.
+        </p>
 
+        <!-- ERROR MESSAGE -->
         <%
             String error = (String) request.getAttribute("error");
-            if (error != null) {
+
+            if(error != null){
         %>
 
         <div class="error-message">
@@ -37,6 +41,7 @@
             }
         %>
 
+        <!-- REGISTER FORM -->
         <form action="${pageContext.request.contextPath}/register"
               method="post">
 
@@ -66,8 +71,10 @@
 
         </form>
 
+        <!-- LOGIN LINK -->
         <p class="auth-link">
             Already have an account?
+
             <a href="${pageContext.request.contextPath}/login">
                 Login
             </a>
